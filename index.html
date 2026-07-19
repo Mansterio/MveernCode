@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Система улучшения изображений на базе ML</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="card">
+        <h2>Модуль улучшения изображений</h2>
+        <p class="subtitle">Поддерживает форматы: JPG, PNG, BMP. Макс. разрешение: 15 Мпк.</p>
+        
+        <input type="file" id="fileInput" accept="image/jpeg,image/png,image/bmp" style="display: none;">
+        <button class="btn" onclick="document.getElementById('fileInput').click()">Выбрать изображение</button>
+        <button class="btn btn-danger" id="cancelBtn" style="display: none;">Прервать обработку</button>
+
+        <div class="status-box" id="statusBox">
+            <strong id="statusText">Инициализация...</strong>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" id="resultCard" style="display: none;">
+        <h3>Результат обработки (Слайдер До / После):</h3>
+        
+        <div class="slider-container">
+            <div class="img-container before-image">
+                <img id="imageBefore" alt="Before">
+                <span class="label label-before">До</span>
+            </div>
+            <div class="img-container after-image" id="afterContainer">
+                <img id="resultImage" alt="After">
+                <span class="label label-after">После</span>
+            </div>
+            <input type="range" min="0" max="100" value="50" class="slider" id="compareSlider">
+        </div>
+
+        <br>
+        <button class="btn" id="downloadBtn">Скачать результат</button>
+    </div>
+
+    <script type="module" src="api.js"></script>
+    <script>
+        const slider = document.getElementById('compareSlider');
+        const afterContainer = document.getElementById('afterContainer');
+        
+        slider.addEventListener('input', (e) => {
+            const value = e.target.value;
+            afterContainer.style.clipPath = `polygon(${value}% 0, 100% 0, 100% 100%, ${value}% 100%)`;
+        });
+
+        document.getElementById('fileInput').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const url = URL.createObjectURL(file);
+                document.getElementById('imageBefore').src = url;
+                slider.value = 50;
+                afterContainer.style.clipPath = `polygon(50% 0, 100% 0, 100% 100%, 50% 100%)`;
+            }
+        });
+    </script>
+</body>
+</html>

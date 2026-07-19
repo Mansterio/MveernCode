@@ -1,0 +1,148 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px;
+    background: #f5f5f7;
+    color: #1d1d1f;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    color: #86868b;
+    font-size: 14px;
+}
+
+.btn {
+    background: #0071e3;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-right: 10px;
+    transition: background 0.2s;
+}
+
+.btn:hover {
+    background: #0077ed;
+}
+
+.btn-danger {
+    background: #ff3b30;
+}
+
+.btn-danger:hover {
+    background: #ff453a;
+}
+
+.status-box {
+    margin-top: 15px;
+    padding: 12px;
+    background: #f2f2f7;
+    border-radius: 8px;
+    display: none;
+}
+
+.progress-container {
+    width: 100%;
+    background: #e5e5ea;
+    border-radius: 3px;
+    margin-top: 8px;
+}
+
+.progress-bar {
+    height: 6px;
+    width: 0%;
+    background: #34c759;
+    border-radius: 3px;
+    transition: width 0.3s;
+}
+
+.slider-container {
+    position: relative;
+    width: 100%;
+    max-height: 500px;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    aspect-ratio: 16 / 9;
+    background: #222;
+}
+
+.img-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.after-image {
+    clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
+}
+
+.label {
+    position: absolute;
+    bottom: 15px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.label-before { left: 15px; }
+.label-after { right: 15px; }
+
+.slider {
+    position: absolute;
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    outline: none;
+    margin: 0;
+    transition: all 0.2s;
+    cursor: ew-resize;
+    z-index: 3;
+    top: 0;
+    left: 0;
+}
+
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 4px;
+    height: 1000px;
+    background: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+.slider::-moz-range-thumb {
+    width: 4px;
+    height: 1000px;
+    background: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    border: none;
+}
